@@ -22,11 +22,16 @@ class MascotaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nombre' => 'required|string|max:50',
-            'edad' => 'required|integer|min:0',
-            'animal' => 'required|string|max:50',
-            'sexo' => 'required|string',
-            'imagen' => 'nullable|string|max:1000',
+            'mascotas.nombre' => 'required|string|max:50',
+            'mascotas.edad' => 'required|integer|min:0',
+            'mascotas.animal' => 'required|string|max:50',
+            'mascotas.sexo' => 'required|string',
+            'mascotas.imagen' => 'nullable|string|max:1000',
+            //'idjuguete' => 'required',
+            'juguetes' => 'array',
+            'dulces' => 'array',
+            'medicinas' => 'array',
+            'mascotas' => 'array'
         ];
     }
 

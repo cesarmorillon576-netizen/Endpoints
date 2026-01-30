@@ -15,7 +15,17 @@ class MascotasController extends Controller
     public function index()
     {
         $mascotas = Mascota::all();
-        return response()->json($mascotas);
+        
+        $respuesta = Http::withHeaders([
+            'Accept' => 'application/json',
+        ])->
+        get('https://transorbital-crowingly-brittney.ngrok-free.dev/api/v1/dulces' 
+        // [
+            //'mascota_id' => $mascota->id,
+            //'dulces' => $request->validated()['dulces']
+        //]
+        );
+        return response()->json([$mascotas, $respuesta->json()], 201);
     }
 
     /**
@@ -23,8 +33,17 @@ class MascotasController extends Controller
      */
     public function store(MascotaRequest $request)
     {
-        $mascota = Mascota::create($request->validated());
-        return response()->json($mascota, 201);
+        $datos = $request->validated()['mascotas'];
+        $mascota = Mascota::create($datos);
+        //return response()->json($mascota, 201)
+        $respuesta = Http::withHeaders([
+            'Accept' => 'application/json',
+        ])->
+        post('https://transorbital-crowingly-brittney.ngrok-free.dev/api/v1/dulces', [
+            'mascota_id' => $mascota->id,
+            'dulces' => $request->validated()['dulces']
+        ]);
+        return response()->json([$mascota, $respuesta->json()], 201);
     }
 
     public function microServices() {

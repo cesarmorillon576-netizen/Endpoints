@@ -15,10 +15,12 @@ class IpFilterMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $admitedIps = '127.0.0.1';
+        /*$admitedIps = '127.0.0.1';
         if (!in_array($request->ip(), $admitedIps)) {
             return response()->json(['error' => 'Acceso denegado. Ip no admitida'], 403);
         }
+        return $next($request);
+        */
         return $next($request);
     }
 }
