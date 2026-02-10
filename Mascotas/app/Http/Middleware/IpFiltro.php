@@ -16,9 +16,9 @@ class IpFiltro
     public function handle(Request $request, Closure $next): Response
     {
         
-        if ($request->ip() !== '127.0.0.1') {
+        /*if ($request->ip() !== '127.0.0.1') {
             abort(403, 'No tienes acceso');
-        }
+        }*/
         return $next($request);
     }
 }

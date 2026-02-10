@@ -22,11 +22,12 @@ class DulceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nombre' => 'required',
-            'sabor' => 'required',
-            'marca' => 'required',
-            'tipo' => 'required',
-            'id_juguete' => 'required',
+            'dulce.nombre' => 'required',
+            'dulce.sabor' => 'required',
+            'dulce.marca' => 'required',
+            'dulce.tipo' => 'required',
+            'dulce.id_juguete' => 'required',
+            'medicina' => 'required'
         ];
     }
 
