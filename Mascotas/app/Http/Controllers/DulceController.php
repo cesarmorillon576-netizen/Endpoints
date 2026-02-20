@@ -20,15 +20,15 @@ class DulceController extends Controller
     {
         $dulces = Dulce::all();
         
-        //$datos = $this->microServicio('index');
+        $datos = $this->microServicio('index');
         return $this->respuesta(
             [
-                'dulces' => $dulces/*,
-                'medicina' => $datos*/
+                'dulces' => $dulces,
+                'medicina' => $datos
             ],
             200,
             'Dulces obtenidos correctamente',
-            error: null
+             null
         );
     }
 
@@ -38,17 +38,17 @@ class DulceController extends Controller
         $datos['id_juguete'] = $request->validated()['id_juguete'];
         $dulce = Dulce::create($datos);
         
-        $response = $this->microServicio('store', 
+        /* $response = $this->microServicio('store', 
             [
                 'dulce_id' =>$dulce->id,
                 "medicinas"=> $request->validated()['medicina']
-                ]);
+                ]); */
 
         return $this->respuesta(
             [
                 'dulce' => $dulce,
-                'respuesta' => $response
-            ],
+                // 'respuesta' => $response
+                ],
             200,
             'Dulce creado correctamente',
             null
@@ -137,6 +137,5 @@ class DulceController extends Controller
             throw new \Exception('Error en login microservicio: ' . $e->getMessage());
         }
     }
-    
-}
 
+}

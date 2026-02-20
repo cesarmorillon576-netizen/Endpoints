@@ -10,12 +10,14 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->name('login');
 
-Route::prefix('v1')->
-    middleware([IpFiltro::class, 'auth:sanctum'])
+Route::prefix('v1')
+    ->middleware([IpFiltro::class])
     ->group(function () {
-        Route::apiResource('dulces', DulceController::class);
-    });
+        Route::middleware('auth:sanctum')->group(function() {
+            Route::apiResource('dulces', DulceController::class);
+        });
+    }); 
 
 Route::get('porfavor', [DulceController::class, 'funciona']);

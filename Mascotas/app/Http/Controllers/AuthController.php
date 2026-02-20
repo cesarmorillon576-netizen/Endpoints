@@ -12,6 +12,16 @@ class AuthController extends Controller
     use RespuestaApi;
 
     public function login(Request $request){
+        
+        // Manejar preflight de CORS
+        /*if ($request->isMethod('OPTIONS')) {
+            return response()->json([], 200)->withHeaders([
+                'Access-Control-Allow-Origin' => '*',
+                'Access-Control-Allow-Methods' => 'POST, OPTIONS',
+                'Access-Control-Allow-Headers' => 'Content-Type, Authorization, X-Requested-With',
+            ]);
+        }*/
+
         $user = User::where('email', $request->email)->first();
         
         if(!$user){

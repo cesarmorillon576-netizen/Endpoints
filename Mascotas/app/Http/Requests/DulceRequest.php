@@ -3,31 +3,25 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class DulceRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
+            'dulce' => 'required',
             'dulce.nombre' => 'required',
             'dulce.sabor' => 'required',
             'dulce.marca' => 'required',
             'dulce.tipo' => 'required',
-            'dulce.id_juguete' => 'required',
-            'medicina' => 'required'
+            'id_juguete' => 'required',
         ];
     }
 
@@ -36,5 +30,13 @@ class DulceRequest extends FormRequest
         return [
             'required' => 'El campo :attribute es obligatorio.'
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json([
+            'message' => $validator->errors()->first(),
+            'errors' => $validator->errors()
+        ], 422));
     }
 }
